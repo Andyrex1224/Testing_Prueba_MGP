@@ -1,0 +1,43 @@
+{
+  "consumer": {
+    "name": "PaymentConsumer"
+  },
+  "interactions": [
+    {
+      "description": "Authorize payment",
+      "request": {
+        "body": {
+          "amount": 150.00,
+          "currency": "USD",
+          "transactionId": "TX001"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "method": "POST",
+        "path": "/payments/authorize"
+      },
+      "response": {
+        "body": {
+          "authorizationId": "AUTH001",
+          "authorized": true
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "status": 200
+      }
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.17"
+    },
+    "pactSpecification": {
+      "version": "3.0.0"
+    }
+  },
+  "provider": {
+    "name": "PaymentProvider"
+  }
+}
